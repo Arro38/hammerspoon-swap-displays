@@ -1,83 +1,95 @@
 # Hammerspoon — Swap Displays
 
-Un petit script [Hammerspoon](https://www.hammerspoon.org/) pour macOS qui **échange toutes les fenêtres entre deux écrans** d'un seul raccourci clavier, en conservant leurs positions et tailles relatives.
+A small [Hammerspoon](https://www.hammerspoon.org/) script for macOS that **swaps all
+windows between two displays** with a single hotkey, preserving their relative positions
+and sizes.
 
-## À quoi ça sert
+## What it's for
 
-Tu bosses avec deux écrans et tu veux inverser ce qui est affiché sur chacun — par exemple passer ton IDE de l'écran de gauche à celui de droite, et ton navigateur dans l'autre sens — sans déplacer chaque fenêtre à la main.
+You work with two displays and want to flip what's shown on each — for example moving your
+IDE from the left screen to the right one, and your browser the other way — without
+dragging every window by hand.
 
-Avec ce script : **`Cmd + Alt + S`** → toutes les fenêtres permutent d'écran instantanément.
+With this script: **`Cmd + Alt + S`** → all windows swap displays instantly.
 
-## Prérequis
+## Requirements
 
-- **macOS** (testé sur Apple Silicon, devrait fonctionner sur Intel)
-- [**Hammerspoon**](https://www.hammerspoon.org/) installé
+- **macOS** (tested on Apple Silicon, should work on Intel)
+- [**Hammerspoon**](https://www.hammerspoon.org/) installed
   ```bash
   brew install --cask hammerspoon
   ```
-  Ou téléchargement direct : https://github.com/Hammerspoon/hammerspoon/releases
-- **Accessibilité** : au premier lancement, macOS demandera d'autoriser Hammerspoon dans *Réglages Système → Confidentialité et sécurité → Accessibilité*.
+  Or direct download: https://github.com/Hammerspoon/hammerspoon/releases
+- **Accessibility**: on first launch, macOS will ask you to allow Hammerspoon in
+  *System Settings → Privacy & Security → Accessibility*.
 
 ## Installation
 
-### Option 1 — Script unique (le plus simple)
+### Option 1 — Single script (simplest)
 
-1. Copie le contenu de [`swap-displays.lua`](./swap-displays.lua) dans ton `~/.hammerspoon/init.lua` :
+1. Copy the contents of [`swap-displays.lua`](./swap-displays.lua) into your
+   `~/.hammerspoon/init.lua`:
    ```bash
    mkdir -p ~/.hammerspoon
    cp swap-displays.lua ~/.hammerspoon/init.lua
    ```
 
-2. Recharge la config Hammerspoon : clique sur l'icône Hammerspoon dans la barre de menu → **Reload Config**.
+2. Reload the Hammerspoon config: click the Hammerspoon icon in the menu bar →
+   **Reload Config**.
 
-3. Tu dois voir l'alerte `Hammerspoon chargé`.
+3. You should see the `Hammerspoon loaded` alert.
 
-### Option 2 — Ajouter à un `init.lua` existant
+### Option 2 — Add to an existing `init.lua`
 
-Si tu as déjà une config Hammerspoon, ajoute simplement le contenu de `swap-displays.lua` à la fin de ton `~/.hammerspoon/init.lua` existant (en retirant la ligne `hs.alert.show("Hammerspoon chargé")` si tu en as déjà une).
+If you already have a Hammerspoon config, simply append the contents of
+`swap-displays.lua` to your existing `~/.hammerspoon/init.lua` (removing the
+`hs.alert.show("Hammerspoon loaded")` line if you already have one).
 
-## Utilisation
+## Usage
 
-Appuie sur **`Cmd + Alt + S`** (⌘ + ⌥ + S).
+Press **`Cmd + Alt + S`** (⌘ + ⌥ + S).
 
-- Toutes les fenêtres de l'écran A se retrouvent sur l'écran B
-- Toutes les fenêtres de l'écran B se retrouvent sur l'écran A
-- Leur position et taille **relatives** sont conservées (une fenêtre qui occupait la moitié droite de son écran occupera la moitié droite du nouvel écran)
-- Une alerte te confirme le nombre de fenêtres déplacées
+- All windows from display A move to display B
+- All windows from display B move to display A
+- Their **relative** position and size are preserved (a window taking up the right half of
+  its display will take up the right half of the new one)
+- An alert confirms how many windows were moved
 
-## Personnalisation
+## Customization
 
-### Changer le raccourci
+### Change the hotkey
 
-À la fin du script, modifie la ligne :
+At the end of the script, edit this line:
 
 ```lua
 hs.hotkey.bind({"cmd", "alt"}, "S", swapDisplays)
 ```
 
-Exemples :
+Examples:
 - `Cmd + Shift + W` → `hs.hotkey.bind({"cmd", "shift"}, "W", swapDisplays)`
 - `Ctrl + Option + Space` → `hs.hotkey.bind({"ctrl", "alt"}, "space", swapDisplays)`
 
-Modificateurs disponibles : `cmd`, `alt` (option), `ctrl`, `shift`.
+Available modifiers: `cmd`, `alt` (option), `ctrl`, `shift`.
 
-### Supporter plus de 2 écrans
+### Support more than 2 displays
 
-Ce script gère **2 écrans**. Pour 3+ écrans, il faudrait adapter la logique (rotation circulaire, choix de l'écran cible, etc.) — les PR sont bienvenues.
+This script handles **2 displays**. For 3+ displays the logic would need to be adapted
+(circular rotation, target display selection, etc.) — PRs welcome.
 
-## Dépannage
+## Troubleshooting
 
-**Le raccourci ne fait rien**
-- Vérifie que Hammerspoon est lancé (icône dans la barre de menu)
-- Vérifie que l'accessibilité est activée pour Hammerspoon
-- Ouvre la console Hammerspoon (icône → *Console*) pour voir les erreurs
+**The hotkey does nothing**
+- Check that Hammerspoon is running (icon in the menu bar)
+- Check that Accessibility is enabled for Hammerspoon
+- Open the Hammerspoon console (icon → *Console*) to see errors
 
-**"Il faut 2 écrans pour swap"**
-- Tu n'as qu'un écran branché. Branche un second écran et réessaie.
+**"Two displays are required to swap"**
+- Only one display is connected. Plug in a second display and try again.
 
-**Certaines fenêtres ne bougent pas**
-- Le script ignore les fenêtres non-standard (Finder en plein écran, Spaces dédiés, etc.) et les fenêtres minimisées. C'est voulu.
+**Some windows don't move**
+- The script ignores non-standard windows (fullscreen Finder, dedicated Spaces, etc.) and
+  minimized windows. This is intentional.
 
-## Licence
+## License
 
-MIT — fais-en ce que tu veux.
+MIT — do whatever you want with it.

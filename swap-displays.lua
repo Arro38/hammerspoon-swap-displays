@@ -1,7 +1,7 @@
 local function swapDisplays()
     local screens = hs.screen.allScreens()
     if #screens < 2 then
-        hs.alert.show("Il faut 2 écrans pour swap")
+        hs.alert.show("Two displays are required to swap")
         return
     end
     local screenA, screenB = screens[1], screens[2]
@@ -45,9 +45,9 @@ local function swapDisplays()
         m.win:setFrame(m.frame)
     end
 
-    hs.alert.show("Écrans swappés (" .. #moves .. " fenêtres)")
+    hs.alert.show("Displays swapped (" .. #moves .. " windows)")
 end
 
 hs.hotkey.bind({"cmd", "alt"}, "S", swapDisplays)
 
-hs.alert.show("Hammerspoon chargé")
+hs.alert.show("Hammerspoon loaded")
